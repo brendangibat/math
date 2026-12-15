@@ -108,7 +108,7 @@ lemma heatLog_boundary_hasDerivAt (g : Jet3) (s r : ℝ) (hs : 0 < s) (hr : 0 < 
     ext x
     simp only [heatGenerator,BoundedContinuousFunction.coe_sub,BoundedContinuousFunction.coe_smul,
       BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_pow,Pi.sub_apply,
-      Pi.add_apply,Pi.pow_apply,smul_eq_mul]
+      Pi.add_apply,Pi.pow_apply,Pi.smul_apply,smul_eq_mul]
     ring
   have hh := congrArg (heatTiltCLM s.toNNReal d u.f) hg
   rw [map_sub,map_smul] at hh
@@ -169,7 +169,7 @@ lemma heatGenerator_sub (g : Jet3) (d e : ℝ≥0) :
   ext x
   simp only [heatGenerator,BoundedContinuousFunction.coe_sub,BoundedContinuousFunction.coe_smul,
     BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_pow,Pi.sub_apply,
-    Pi.add_apply,Pi.pow_apply,smul_eq_mul]
+    Pi.add_apply,Pi.pow_apply,Pi.smul_apply,smul_eq_mul]
   ring
 
 def firstHeatGenerator (g : Jet3) (ps : List HeatIntervalParam) (θ : ℝ) : ℝ→ᵇ ℝ :=
