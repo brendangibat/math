@@ -83,11 +83,9 @@ def f : ℕ := v.asIdeal.inertiaDeg ℤ
 def deg : ℕ := v.e * v.f
 
 lemma e_pos : 0 < v.e := by
-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
   exact Ideal.ramificationIdx_pos ..
 
 lemma f_pos : 0 < v.f := by
-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
   exact Ideal.inertiaDeg_pos ..
 
 lemma deg_pos : 0 < v.deg := Nat.mul_pos v.e_pos v.f_pos
@@ -312,17 +310,20 @@ instance : CompleteSpace v.Completion :=
     v.completionEquiv.surjective).mpr inferInstance
 
 @[simp] lemma norm_algebraMap (x : K) :
-    ‖algebraMap K v.Completion x‖ = v.abv x :=
-  UniformSpace.Completion.norm_coe (WithAbs.toAbs v.abv x)
+    ‖algebraMap K v.Completion x‖ = v.abv x := by
+  change ‖algebraMap K v.abv.Completion x‖ = v.abv x
+  rw [AbsoluteValue.Completion.algebraMap_def]
+  exact AbsoluteValue.Completion.norm_coe (WithAbs.toAbs v.abv x)
 
 lemma denseRange_algebraMap : DenseRange (algebraMap K v.Completion) := by
   let e : v.abv.Completion ≃ᵢ v.Completion :=
     ⟨v.completionEquiv.symm.toEquiv, Isometry.of_dist_eq fun _ _ => rfl⟩
-  have h := e.surjective.denseRange.comp UniformSpace.Completion.denseRange_coe e.continuous
+  have h := e.surjective.denseRange.comp
+    (AbsoluteValue.Completion.denseRange_coe v.abv) e.continuous
   intro x
   apply closure_mono _ (h x)
   rintro _ ⟨y, rfl⟩
-  exact ⟨y.ofAbs, rfl⟩
+  exact ⟨y.ofAbs, congrArg e (AbsoluteValue.Completion.algebraMap_def v.abv y.ofAbs)⟩
 
 instance : NontriviallyNormedField v.Completion :=
   ⟨by
@@ -357,14 +358,20 @@ lemma isometry_comp_withAbs :
 /-- Extend a norm-preserving embedding to completion. -/
 def extend : v.Completion →+* F :=
   (UniformSpace.Completion.extensionHom (f.comp (WithAbs.equiv v.abv).toRingHom)
-    (v.isometry_comp_withAbs f hf).continuous).comp v.completionEquiv.toRingHom
+    (v.isometry_comp_withAbs f hf).continuous).comp
+      (AbsoluteValue.Completion.toCompletion.comp v.completionEquiv.toRingHom)
 
 lemma extend_isometry : Isometry (v.extend f hf) :=
-  (v.isometry_comp_withAbs f hf).completion_extension.comp v.completionEquiv_isometry
+  (v.isometry_comp_withAbs f hf).completion_extension.comp
+    ((AbsoluteValue.Completion.isometry_toCompletion v.abv).comp v.completionEquiv_isometry)
 
 @[simp] lemma extend_apply (x : K) :
-    v.extend f hf (algebraMap K v.Completion x) = f x :=
-  UniformSpace.Completion.extensionHom_coe (f.comp (WithAbs.equiv v.abv).toRingHom)
+    v.extend f hf (algebraMap K v.Completion x) = f x := by
+  change UniformSpace.Completion.extensionHom (f.comp (WithAbs.equiv v.abv).toRingHom)
+    (v.isometry_comp_withAbs f hf).continuous
+      (algebraMap K v.abv.Completion x).toCompletion = f x
+  rw [AbsoluteValue.Completion.toCompletion_algebraMap]
+  exact UniformSpace.Completion.extensionHom_coe (f.comp (WithAbs.equiv v.abv).toRingHom)
     (v.isometry_comp_withAbs f hf).continuous (WithAbs.toAbs v.abv x)
 
 @[simp] lemma norm_extend (x : v.Completion) :
