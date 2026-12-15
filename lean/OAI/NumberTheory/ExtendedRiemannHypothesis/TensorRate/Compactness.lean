@@ -22,8 +22,8 @@ lemma continuous_eval (x) : Continuous (fun p : Point K S => p x) :=
   (continuous_apply x).comp continuous_subtype_val
 
 lemma continuous_of {A : Type*} [TopologicalSpace A] {f : A → Point K S}
-    (h : ∀ x, Continuous (fun a => f a x)) : Continuous f :=
-  IsInducing.subtypeVal.continuous_iff.mpr (continuous_pi h)
+    (h : ∀ x, Continuous (fun a => f a x)) : Continuous f := by
+  exact (IsEmbedding.subtypeVal.continuous_iff (f := f)).mpr (continuous_pi h)
 
 instance : T2Space (Point K S) := inferInstanceAs (T2Space {p : Obj K S → ℝ // IsPoint p})
 
