@@ -191,7 +191,7 @@ theorem relative : Supported N d := by
   suffices ∀ n, Below M n from this _ _ (Nat.lt_succ_self _) _ hn _ hd ht
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro G _ _ _ _ hlt
     exact fun N hn d hd ht => step (ih _ hlt) N hn d hd ht
 
