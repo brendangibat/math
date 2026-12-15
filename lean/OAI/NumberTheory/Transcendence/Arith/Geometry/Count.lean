@@ -698,7 +698,7 @@ private theorem exists_change (c : Basis ι ℤ L) :
   have hu := b.isUnit_det c
   rw [Basis.det_apply, ← isUnit_iff_isUnit_det] at hu
   refine ⟨hu.unit, fun i j => ?_⟩
-  rw [Units.val_mul, mul_apply]
+  rw [GeneralLinearGroup.coe_mul, Matrix.mul_apply]
   simp only [GeneralLinearGroup.map_apply, IsUnit.unit_spec, Basis.toMatrix_apply]
   exact (mul_repr b g hb (c j) i).symm
 
