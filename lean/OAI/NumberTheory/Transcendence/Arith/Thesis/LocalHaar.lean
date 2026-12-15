@@ -58,8 +58,7 @@ lemma dx_fin_closedBall_one (v : FinPlace K) :
     rw [← vadd_ball_zero 1 x, measure_vadd]
   simp_rw [show ∀ i, _ from fun i => vol (j (r i))]
   let := Fintype.ofFinite (𝓞 K ⧸ v.asIdeal)
-  rw [tsum_fintype, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Nat.card_eq_fintype_card]
-  rfl
+  rw [tsum_fintype, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Nat.card_eq_fintype_card, Ideal.absNorm_eq_natCard]
 
 variable (v : Place K)
 
