@@ -175,7 +175,7 @@ lemma Op.pi [Fintype I] [DecidableEq I] {A B : I → Type} [∀ i, Fintype (A i)
     {M : ∀ i, Matrix (A i) (B i) ℂ} {a : I → ℝ} (h : ∀ i, Op (M i) (a i)) :
     Op (Matrix.of (fun (x : ∀ i, A i) (y : ∀ i, B i) => ∏ i, M i (x i) (y i))) (∏ i, a i) := by
   induction hn : Fintype.card I using Nat.strong_induction_on generalizing I with
-  | h n IH =>
+  | ind n IH =>
     rcases isEmpty_or_nonempty I with e|hne
     · simp only [Finset.univ_eq_empty, Finset.prod_empty]
       refine Op.of_sq zero_le_one fun v => ?_
