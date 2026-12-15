@@ -170,6 +170,8 @@ theorem coupons [Laws] (p : Price K S) {a b : S} (one : p.d a b = 1)
   obtain ⟨d,c,y, gap, hd, hy⟩ := seed_coupon p hg one
   let near := U ∩ {q | q.pay d < q.pay c + (γ - 1) ∧ q.pay c + (γ - 10) < q.pay y}
   have near_mem : near ∈ 𝓝 p := by
+    change U ∩ ({q | q.pay d < q.pay c + (γ - 1)} ∩
+      {q | q.pay c + (γ - 10) < q.pay y}) ∈ 𝓝 p
     refine inter_mem mem (inter_mem ?_ ?_)
     · exact (isOpen_lt (Price.pay_continuous d)
         ((Price.pay_continuous c).add continuous_const)).mem_nhds hd
