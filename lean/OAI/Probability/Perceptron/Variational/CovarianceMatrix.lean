@@ -65,7 +65,8 @@ lemma gaussianCovariance_integral_tendsto {ι : Type*} [Fintype ι] [DecidableEq
     (f : EuclideanSpace ℝ ι →ᵇ ℝ) :
     Tendsto (fun n => ∫ x, f x ∂multivariateGaussian (m n) (C n).val) atTop
       (𝓝 (∫ x, f x ∂multivariateGaussian m₀ C₀.val)) :=
-  (gaussianCovariance_integral_continuous f).continuousAt.tendsto.comp (hm.prodMk_nhds hC)
+  (gaussianCovariance_integral_continuous f).tendsto (m₀, C₀) |>.comp
+    (f := fun n => (m n, C n)) (hm.prodMk_nhds hC)
 
 section GaussianRows
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -156,7 +157,9 @@ def gaussianCovarianceKernel {ι : Type*} [Fintype ι] [DecidableEq ι]
     (f : EuclideanSpace ℝ ι →ᵇ ℝ) : CovarianceMatrix ι →ᵇ ℝ :=
   BoundedContinuousFunction.mkOfBound
     ⟨fun C => ∫ z, f z ∂multivariateGaussian 0 C.val,
-      (gaussianCovariance_integral_continuous f).comp (continuous_const.prodMk continuous_id)⟩
+      (gaussianCovariance_integral_continuous f).comp
+        (f := fun C : CovarianceMatrix ι => ((0 : EuclideanSpace ℝ ι), C))
+        (continuous_const.prodMk continuous_id)⟩
     (2*‖f‖) (by
       intro C D
       calc
