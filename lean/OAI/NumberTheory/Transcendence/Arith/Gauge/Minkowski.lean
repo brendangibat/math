@@ -522,7 +522,7 @@ theorem Good.eventually_le_logCount (hg : Good g) (hE : Rounds g E)
       finrank K V * (t - baseLoss E - log N) - cost g ≤
         logCount g (t + log (finrank K V + 1)) := by
   induction hr : finrank K V using Nat.strong_induction_on generalizing V with
-  | h n ih =>
+  | ind n ih =>
     cases subsingleton_or_nontrivial V
     · refine Eventually.of_forall fun t => ?_
       rw [cost_subsingleton, ← hr, Module.finrank_zero_of_subsingleton,
