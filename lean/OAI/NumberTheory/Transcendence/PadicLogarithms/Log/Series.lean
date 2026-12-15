@@ -33,14 +33,14 @@ public lemma norm_natCast {n : ℕ} (hn : 0 < n) :
     ‖(n : K)‖ = ((p : ℝ) ^ padicValNat p n)⁻¹ := by
   rw [← map_natCast (algebraMap ℚ_[p] K), norm_algebraMap',
     Padic.norm_eq_zpow_neg_valuation (Nat.cast_ne_zero.mpr hn.ne'),
-    Padic.valuation_natCast, zpow_neg, zpow_natCast]
+    Padic.valuation_natCast, zpow_neg, zpow_natCast, Nat.padicValNat_def]
 
 public lemma inv_norm_natCast_le (n : ℕ) :
     ‖(n : K)‖⁻¹ ≤ (n : ℝ) := by
   obtain rfl | hn := Nat.eq_zero_or_pos n
   · simp
   rw [norm_natCast p K hn, inv_inv]
-  exact_mod_cast Nat.le_of_dvd hn (pow_padicValNat_dvd (p := p))
+  exact_mod_cast Nat.le_of_dvd hn (by simpa only [Nat.padicValNat_def] using pow_multiplicity_dvd p n)
 
 public lemma tendsto_pow_p : Tendsto (fun n : ℕ => (p : K)^n) atTop (𝓝 0) :=
   tendsto_pow_atTop_nhds_zero_of_norm_lt_one (norm_p_lt_one p K)
