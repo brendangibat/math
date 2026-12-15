@@ -26,7 +26,7 @@ include ht
 
 lemma press_le_normPress : T.press P t w ≤ T.normPress P t M x w := by
   induction h : Nat.card α using Nat.strong_induction_on generalizing X α with
-  | h n ih =>
+  | ind n ih =>
     cases isEmpty_or_nonempty α with
     | inl _ => exact le_of_eq (T.normPress_empty P ht w M x).symm
     | inr hα =>
