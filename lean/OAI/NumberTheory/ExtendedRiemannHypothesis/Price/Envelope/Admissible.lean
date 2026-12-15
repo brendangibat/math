@@ -43,7 +43,7 @@ def Admissible (p : FlexPrice Plane v) : Prop :=
 abbrev Points (v : AbsoluteValue K ℝ) := {p : FlexPrice Plane v // Admissible H p}
 
 instance : CompactSpace (Points H v) := by
-  refine isCompact_iff_compactSpace.mp <| FlexPrice.isCompact_of_bddAbove ?_
+  refine isCompact_iff_compactSpace.mp <| FlexPrice.isCompact_of_bddAbove (C := {p | Admissible H p}) ?_
     (fun L T => ⟨_, fun p hp => hp.1 L T⟩)
   change IsClosed {p : FlexPrice Plane v | Admissible H p}
   simp only [Admissible, BelowCost, FlexPrice.Fold, Set.ofPred_and, Set.ofPred_forall]
