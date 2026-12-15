@@ -91,11 +91,12 @@ instance [IsDiscreteValuationRing (integers K)] :
 
 theorem henselianRing (hI : I ≠ ⊤) : HenselianRing (integers K) I := by
   have him := le_maximalIdeal hI
-  have hj : I ≤ Ideal.jacobson ⊥ := him.trans (jacobson_eq_maximalIdeal _ bot_ne_top).ge
+  have hj : I ≤ Ring.jacobson (integers K) :=
+    him.trans (ringJacobson_eq_maximalIdeal _).ge
   refine ⟨hj, fun f hf a ha hu => ?_⟩
   have : IsAdicComplete (Ideal.span {f.eval a}) (integers K) :=
     isAdicComplete_span (mem_maximalIdeal_iff_norm.mp (him ha))
-  have hl := isLocalHom_of_le_jacobson_bot I hj
+  have hl := isLocalHom_of_le_jacobson hj
   obtain ⟨x, hx, hx'⟩ := HenselianRing.is_henselian f hf a
     (Ideal.mem_span_singleton_self _) ((IsUnit.of_map (Ideal.Quotient.mk I) _ hu).map _)
   exact ⟨x, hx, ((Ideal.span_singleton_le_iff_mem ..).mpr ha) hx'⟩
