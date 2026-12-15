@@ -50,7 +50,7 @@ lemma WidthLE.eq_of_map_eq (hx : WidthLE x h) (hy : WidthLE y h)
     (f : 𝓞 K →+* ZMod m) (he : f x = f y) : x = y := by
   apply hx.eq_of_sub_mem hy (I := RingHom.ker f) _ (by rw [RingHom.mem_ker, map_sub, he, sub_self])
   have e : Ideal.absNorm (RingHom.ker f) = m :=
-    (Nat.card_congr
+    (Ideal.absNorm_eq_natCard _).trans <| (Nat.card_congr
       (RingHom.quotientKerEquivOfSurjective (ZMod.ringHom_surjective f)).toEquiv).trans
       (Nat.card_zmod _)
   rw [e]
@@ -71,14 +71,14 @@ private lemma box_bound (K : Type*) [Field K] [NumberField K] (h : ℝ) :
   have hi : Real.exp (finrank ℚ K * (h + Real.log 2)) < Ideal.absNorm I := by
     rw [e, Nat.cast_pow, Real.exp_nat_mul, Real.exp_add, Real.exp_log (by norm_num), mul_comm]
     exact pow_lt_pow_left₀ hm (by positivity) Module.finrank_pos.ne'
-  have : Finite (𝓞 K ⧸ I) := Nat.card_pos_iff.mp (show 0 < Ideal.absNorm I from
-    Nat.cast_pos.mp ((Real.exp_pos _).trans hi)) |>.2
+  have : Finite (𝓞 K ⧸ I) := Nat.card_pos_iff.mp (show 0 < Nat.card (𝓞 K ⧸ I) from
+    by rw [← Ideal.absNorm_eq_natCard]; exact Nat.cast_pos.mp ((Real.exp_pos _).trans hi)) |>.2
   let f : WidthBox K h → 𝓞 K ⧸ I := fun x => Ideal.Quotient.mk I x.val
   have hinj : Function.Injective f := fun x y he =>
     Subtype.ext (x.prop.eq_of_sub_mem y.prop hi (Ideal.Quotient.eq.mp he))
   refine ⟨Finite.of_injective f hinj, ?_⟩
   have hc : Nat.card (WidthBox K h) ≤ Ideal.absNorm I :=
-    show _ ≤ Nat.card (𝓞 K ⧸ I) from Nat.card_le_card_of_injective f hinj
+    by rw [Ideal.absNorm_eq_natCard]; exact Nat.card_le_card_of_injective f hinj
   refine (Nat.cast_le.mpr hc).trans ?_
   rw [e, Nat.cast_pow]
   exact pow_le_pow_left₀ (by positivity)
