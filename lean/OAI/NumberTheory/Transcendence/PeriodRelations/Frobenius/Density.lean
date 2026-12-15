@@ -51,14 +51,14 @@ lemma ratio_nonneg (S : Set α) (n) : 0 ≤ w.ratio S n := by
 lemma ratio_mono {S T : Set α} (h : S ⊆ T) (n) :
     w.ratio S n ≤ w.ratio T n :=
   div_le_div_of_nonneg_right (Nat.cast_le.mpr (Set.ncard_le_ncard
-    (Set.inter_subset_inter_right _ h) ((w.finite n).inter_of_left _))) (by positivity)
+    (Set.inter_subset_inter_right {x | w.height x ≤ n} h) ((w.finite n).inter_of_left _))) (by positivity)
 
 lemma ratio_union_le (S T : Set α) (n) :
     w.ratio (S ∪ T) n ≤ w.ratio S n + w.ratio T n := by
   unfold ratio
   rw [← add_div, ← Nat.cast_add]
   refine div_le_div_of_nonneg_right (Nat.cast_le.mpr ?_) (by positivity)
-  exact (congrArg Set.ncard (Set.inter_union_distrib_left _ S T)).le.trans
+  exact (congrArg Set.ncard (Set.inter_union_distrib_left {x | w.height x ≤ n} S T)).le.trans
     (Set.ncard_union_le ..)
 
 lemma ratio_union {S T : Set α} (h : Disjoint S T) (n) :
@@ -66,7 +66,7 @@ lemma ratio_union {S T : Set α} (h : Disjoint S T) (n) :
   unfold ratio
   rw [← add_div, ← Nat.cast_add]
   refine congrArg (fun k : ℕ => (k : ℝ) / _) ?_
-  exact (congrArg Set.ncard (Set.inter_union_distrib_left _ S T)).trans
+  exact (congrArg Set.ncard (Set.inter_union_distrib_left {x | w.height x ≤ n} S T)).trans
     (Set.ncard_union_eq (h.mono Set.inter_subset_right Set.inter_subset_right)
       ((w.finite n).inter_of_left _) ((w.finite n).inter_of_left _))
 
@@ -75,7 +75,7 @@ lemma hasDensity_finite {S : Set α} (hs : S.Finite) : HasDensity w S 0 := by
     (tendsto_const_nhds.div_atTop w.total_atTop (a := S.ncard)) (w.ratio_nonneg S) ?_
   intro n
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (Set.ncard_le_ncard
-    Set.inter_subset_right hs)) (by positivity)
+    (fun _ hx => hx.2) hs)) (by positivity)
 
 lemma hasDensity_univ : HasDensity w Set.univ 1 := by
   refine tendsto_const_nhds.congr' ?_
