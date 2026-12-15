@@ -74,7 +74,7 @@ private lemma frobenius_pow (v : FinPlace ℚ) (w : FinPlace F)
   have hz := zeta_spec q ℚ F
   have he := AlgHom.IsArithFrobAt.apply_of_pow_eq_one hg
     hz.toInteger_isPrimitiveRoot.pow_eq_one hn
-  rw [← hw.over] at he
+  rw [← hw.over, ← Ideal.absNorm_eq_natCard] at he
   change g • hz.toInteger = hz.toInteger ^ v.asIdeal.absNorm at he
   rw [v.absNorm_of_rank_one (Module.finrank_self ℚ)] at he
   have hpow : g (zeta q ℚ F) = zeta q ℚ F ^ v.resPrime.val := by
