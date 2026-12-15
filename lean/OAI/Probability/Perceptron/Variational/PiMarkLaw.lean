@@ -24,7 +24,8 @@ lemma fractional_log_moment_sum_pi {ι S : Type} [Fintype ι] [MeasurableSpace S
       ∑ i, Real.log (∫ s, Real.exp (b*f i s) ∂(ν i : Measure S))/b := by
   simp_rw [Finset.mul_sum,Real.exp_sum]
   constructor
-  · exact Integrable.fintype_prod hI
+  · exact Integrable.fintype_prod
+      (f := fun i s => Real.exp (b*f i s)) (μ := fun i => (ν i : Measure S)) hI
   · change Real.log (∫ s, ∏ i, Real.exp (b*f i (s i)) ∂Measure.pi (fun i => (ν i : Measure S)))/b = _
     rw [integral_fintype_prod_eq_prod (fun i s => Real.exp (b*f i s)),Real.log_prod (fun i _ => (integral_exp_pos (hI i)).ne'),Finset.sum_div]
 
