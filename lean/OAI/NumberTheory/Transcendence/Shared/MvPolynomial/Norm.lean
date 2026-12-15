@@ -81,7 +81,7 @@ namespace L1Aux
 def addNorm : AddGroupSeminorm (MvPolynomial σ R) where
   toFun p := ∑ d ∈ p.support, v (coeff d p) * radiusWeight r d
   map_zero' := by simp
-  neg' p := by simp [map_neg_eq_map]
+  neg' p := by simp [MvPolynomial.coeff_neg, map_neg_eq_map]
   add_le' p q := by
     classical
     let s := p.support ∪ q.support
