@@ -352,6 +352,7 @@ lemma stablePoisson_total_positive {b : ℝ} (hb : 0 < b) :
   poissonRandomMeasureLaw_lintegral_pos_of_infinite _ (stableLogIntensity_univ hb)
     Real.measurable_exp Real.exp_pos
 
+set_option maxHeartbeats 800000 in
 lemma standardGaussian_density_deriv (x : ℝ) :
     HasDerivAt (gaussianPDFReal 0 1) (-x * gaussianPDFReal 0 1 x) x := by
   have hd := (((hasDerivAt_id x).pow 2).neg.div_const 2).exp.const_mul
