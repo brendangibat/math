@@ -60,7 +60,7 @@ private lemma strip_est {P : Plane} (hP : ‖P‖ = 1) :
   have hs := abs_le.mp ((P.norm_apply_le 0).trans_eq hP)
   have hr := abs_le.mp ((P.norm_apply_le 1).trans_eq hP)
   have hm : 0 ≤ mirrorTerm P :=
-    Set.indicator_nonneg (fun _ h => sub_nonneg.mpr h.2.le) _
+    Set.indicator_nonneg (s := cone) (fun _ h => sub_nonneg.mpr h.2.le) _
   have hm' (h : 0 < P 0) : P 1 - P 0 ≤ mirrorTerm P := by
     rcases le_or_gt (P 1) (P 0) with e | e
     · exact le_trans (sub_nonpos.mpr e) hm
@@ -188,7 +188,7 @@ private lemma gain_integral :
     simp [f, Set.indicator_apply, hap, mul_ite, mul_left_comm r]
   have hz (P : Plane) (h : rho p P ≤ 0) : f P = 0 := by
     rw [rho_zero p h]
-    exact Set.indicator_of_notMem (fun h => (lt_irrefl 0) h.1) _
+    exact Set.indicator_of_notMem (s := aperture) (fun h => (lt_irrefl 0) h.1) _
   have ms : MeasurableSet (rho p ⁻¹' band p) := (continuous_rho p).measurable measurableSet_Icc
   obtain ⟨hi, he⟩ := shell_integral_of_integrable (by linarith [p.eta_pos]) (endpoints p)
     (continuous_rho p).measurable mf ii (fun r hr => rho_smul p r hr.le) hh hz
