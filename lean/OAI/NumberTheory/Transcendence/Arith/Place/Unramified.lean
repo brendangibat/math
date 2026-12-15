@@ -39,7 +39,7 @@ lemma card_le_of_pow_self {F : Type*} [CommRing F] [IsDomain F] [Finite F] {n : 
 local instance fintResInst : Finite (𝓞 L ⧸ w.asIdeal) := by
   have h : 0 < w.asIdeal.absNorm := by
     rw [absNorm_eq]; exact pow_pos w.resPrime.property.pos _
-  exact (Nat.card_pos_iff.mp (show 0 < Nat.card (𝓞 L ⧸ w.asIdeal) from h)).2
+  exact (Nat.card_pos_iff.mp (show 0 < Nat.card (𝓞 L ⧸ w.asIdeal) from by simpa only [Ideal.absNorm_eq_natCard] using h)).2
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma exists_isArithFrobAt : ∃ g : Gal(L/K), IsArithFrobAt (𝓞 K) g w.asIdeal := by
@@ -72,16 +72,20 @@ lemma relF_le_of_isArithFrobAt (hg : IsArithFrobAt (𝓞 K) g w.asIdeal) :
   have hq : 1 < q := by
     rw [show q = _ from v.absNorm_eq]
     exact one_lt_pow₀ v.resPrime.property.one_lt v.f_pos.ne'
+  have hcard : Nat.card (𝓞 K ⧸ w.asIdeal.under (𝓞 K)) = q := by
+    rw [← Ideal.absNorm_eq_natCard]
+    rfl
   let f := Ideal.Quotient.mk w.asIdeal
   have key (n : ℕ) (x : 𝓞 L) : f (g ^ n • x) = f x ^ (q ^ n) := by
     induction n with
     | zero => simp
     | succ n ih =>
       rw [pow_succ', mul_smul, pow_succ q, pow_mul, ← ih]
-      exact hg.mk_apply _
+      simpa only [hcard, MulSemiringAction.toAlgHom_apply] using hg.mk_apply (g ^ n • x)
   apply (pow_right_strictMono₀ hq).le_iff_le.mp
   rw [show q ^ w.relF (algebraMap K L) = Nat.card (𝓞 L ⧸ w.asIdeal) from
-    (absNorm_relF (v := v) (w := w) rfl).symm]
+    (by simpa only [q, Ideal.absNorm_eq_natCard] using
+      (absNorm_relF (v := v) (w := w) rfl).symm)]
   apply card_le_of_pow_self (one_lt_pow₀ hq (orderOf_pos g).ne')
   intro x
   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
