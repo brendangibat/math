@@ -38,7 +38,7 @@ instance : SetLike Cell Plane where
   coe := carrier
   coe_injective K L h := by cases K; cases L; congr
 
-instance : PartialOrder Cell := .ofSetLike _ _
+instance : PartialOrder Cell := .ofSetLike _
 
 variable (K L : Cell)
 
