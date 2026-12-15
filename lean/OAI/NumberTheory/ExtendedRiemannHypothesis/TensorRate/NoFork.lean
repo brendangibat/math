@@ -153,7 +153,7 @@ lemma walk {h : ℝ} (hh : 0 < h) (n i j : ℕ) (hn : i+j ≤ n)
     (hz : Arm p x y z (i*h)) (hw : Arm p x y w (j*h)) :
     p.d z w ^ 2 ≤ ((i:ℝ)*h - j*h)^2 + ((i:ℝ)+j) * h^2 := by
   induction n using Nat.strong_induction_on generalizing i j S x y z w with
-  | h n ih =>
+  | ind n ih =>
     cases i
     · simp only [Nat.cast_zero,zero_mul,zero_sub,neg_sq,zero_add] at hz ⊢
       apply le_add_of_le_of_nonneg _ (by positivity)
