@@ -69,7 +69,7 @@ lemma cost_join (r : Y → Pair) (a : I → Pair) (A : I → Y → R)
 lemma scalar_finite (c : Pair) (a : I → Pair) (ha : ∀ i, Below (a i) c) :
     S.scalar c a < ⊤ := by
   induction h : Nat.card I using Nat.strong_induction_on generalizing I with
-  | h n ih =>
+  | ind n ih =>
     cases isEmpty_or_nonempty I with
     | inl _ =>
       rw [S.scalar_base _ _ isEmptyElim]
