@@ -41,7 +41,7 @@ private lemma finite_aux [Finite α] :
     ((Bose.empty R V).masks M (fun i => Signal.C (x i))).press P t
       (BoseWeight.rename Sum.inl 1) ≠ ⊤ := by
   induction h : Nat.card α using Nat.strong_induction_on generalizing α with
-  | h n ih =>
+  | ind n ih =>
     cases isEmpty_or_nonempty α with
     | inl _ =>
       rw [Bose.press_masks_empty _ _ ht, (Bose.Law.at_scale P ht).press_empty]
