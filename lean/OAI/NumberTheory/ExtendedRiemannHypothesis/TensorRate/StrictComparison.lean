@@ -51,7 +51,7 @@ lemma all_with_catalyst {x y : TensorClass K S} (hx : 1 ≤ x) (hy : 1 ≤ y)
   obtain ⟨m,hm⟩ := exists_nat_bound (x^d)
   refine ⟨(m+1)*c, by positivity, fun n => ?_⟩
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     rcases le_total n d with hn | hn
     · refine (pow_le_pow_right₀ hx hn).trans (hm.trans ?_)
       rw [← mul_one (m : TensorClass K S)]
