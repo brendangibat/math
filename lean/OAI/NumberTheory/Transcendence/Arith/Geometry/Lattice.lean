@@ -41,7 +41,8 @@ lemma discreteCost_lattice : DiscreteCost ℝ (L : Set E) (‖·‖) where
   span := IsZLattice.span_top
   finite t := ((finite_inter_discrete L
     (Metric.isBounded_closedBall (x := (0 : E)) (r := t))).subset
-      (fun x h => ⟨by simpa using h.2, h.1⟩)).image _
+      (fun x (h : x ∈ {x ∈ (L : Set E) | ‖x‖ ≤ t}) =>
+        ⟨by simpa using h.2, h.1⟩)).image _
 
 lemma latticeMin_pos {i : ℕ} (hi : i < finrank ℝ E) : 0 < latticeMin L i := by
   obtain ⟨x, _, hx, he⟩ := (discreteCost_lattice L).exists_eq hi
