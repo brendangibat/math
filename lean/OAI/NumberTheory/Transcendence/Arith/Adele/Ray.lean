@@ -66,7 +66,9 @@ lemma exists_pi (ha : ∀ i, IsOpen (A i)) {s : Set (Πʳ i, [X i, A i])} (hs : 
   let U i := {y | (i ∈ S → y ∈ A i) ∧ (i ∈ I → y ∈ u i)}
   refine ⟨U, fun i => ?_, ?_, fun y hy => ?_⟩
   · dsimp only [U]
-    refine inter_mem ?_ (mem_of_superset (hu i) (fun _ h' _ => h'))
+    have htail : {y | i ∈ I → y ∈ u i} ∈ 𝓝 (x i) :=
+      mem_of_superset (hu i) (fun _ h' _ => h')
+    refine inter_mem (s := {y | i ∈ S → y ∈ A i}) ?_ htail
     by_cases hi : i ∈ S
     · exact mem_of_superset ((ha i).mem_nhds hi) (fun _ ha' _ => ha')
     exact mem_of_superset univ_mem (fun _ _ hi' => (hi hi').elim)
