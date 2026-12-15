@@ -184,7 +184,7 @@ theorem pow_card_eq_iff {k L : Type*} [Field k] [Field L] [Finite k]
   constructor
   · intro h
     exact splits_X_pow_nat_card_sub_X.mem_range_of_isRoot
-      (FiniteField.X_pow_card_sub_X_ne_zero _ Finite.one_lt_card)
+      (X_pow_sub_X_ne_zero Finite.one_lt_card)
       (i := f) (by simp [IsRoot, h])
   · rintro ⟨y, rfl⟩
     let := Fintype.ofFinite k
