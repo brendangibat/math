@@ -102,17 +102,20 @@ def Jet3.exp (d : ℝ) (g : Jet3) : Jet3 where
   d3 := expBCF d g.f * (d^3 • (g.d1^3) + (3*d^2) • (g.d1*g.d2) + d • g.d3)
   has1 x := by
     convert! ((g.has1 x).const_mul d).exp using 1
+    simp only [smul_apply, mul_apply, smul_eq_mul]
     dsimp [expBCF]
     ring
   has2 x := by
     have he := ((g.has1 x).const_mul d).exp
     have h := (he.mul (g.has2 x)).const_mul d
     convert! h using 1
+    simp only [smul_apply, mul_apply, add_apply, pow_apply, smul_eq_mul]
     dsimp [expBCF]; ring
   has3 x := by
     have he := ((g.has1 x).const_mul d).exp
     have h := he.mul (((g.has2 x).pow 2).const_mul (d^2) |>.add ((g.has3 x).const_mul d))
     convert! h using 1
+    simp only [smul_apply, mul_apply, add_apply, pow_apply, smul_eq_mul]
     dsimp [expBCF]; ring
 
 lemma inv_bcf_bound {g : ℝ →ᵇ ℝ} {c : ℝ} (hc : 0 < c) (hg : ∀ x, c ≤ g x) (x : ℝ) :
@@ -161,18 +164,13 @@ def Jet3.heatLogPos (s d : ℝ≥0) (hd : d ≠ 0) (g : Jet3) : Jet3 :=
       have hi := invBCF_hasDerivAt A.f A.d1 c hc hA A.has1 x
       have hh := ((A.has2 x).mul hi).const_mul (d : ℝ)⁻¹
       convert! hh using 1
-      dsimp only [BoundedContinuousFunction.coe_smul, BoundedContinuousFunction.coe_mul,
-        BoundedContinuousFunction.coe_sub, BoundedContinuousFunction.coe_pow,
-        Pi.smul_apply, smul_eq_mul, Pi.mul_apply, Pi.sub_apply, Pi.pow_apply]
+      simp only [smul_apply, mul_apply, sub_apply, pow_apply, smul_eq_mul]
       ring
     has3 x := by
       have hi := invBCF_hasDerivAt A.f A.d1 c hc hA A.has1 x
       have hh := (((A.has3 x).mul hi).sub (((A.has2 x).pow 2).mul (hi.pow 2))).const_mul (d : ℝ)⁻¹
       convert! hh using 1
-      dsimp only [BoundedContinuousFunction.coe_smul, BoundedContinuousFunction.coe_mul,
-        BoundedContinuousFunction.coe_sub, BoundedContinuousFunction.coe_add,
-        BoundedContinuousFunction.coe_pow, Pi.smul_apply, smul_eq_mul, Pi.mul_apply,
-        Pi.sub_apply, Pi.add_apply, Pi.pow_apply]
+      simp only [smul_apply, mul_apply, sub_apply, add_apply, pow_apply, Pi.pow_apply, smul_eq_mul]
       ring }
 
 def Jet3.heatLog (s d : ℝ≥0) (g : Jet3) : Jet3 :=
