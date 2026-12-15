@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Analysis.Calculus.Deriv.Comp
 
 /-!
 # Turning pressure drops into a bound by differentiation
