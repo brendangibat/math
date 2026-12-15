@@ -165,7 +165,7 @@ lemma diagonal {ι : Y → Type} [∀ y, Finite (ι y)] (d : ∀ y, ι y → Pai
       ∑ y, S.scalar (r y) (d y) := by
   classical
   induction h : Nat.card Y using Nat.strong_induction_on generalizing Y with
-  | h n ih =>
+  | ind n ih =>
     cases isEmpty_or_nonempty Y with
     | inl _ => rw [S.cost_empty, Fintype.sum_empty]
     | inr hY =>
