@@ -75,7 +75,7 @@ lemma fin_abv (v : FinPlace K) :
   have he := (show PPlace K v.resPrime.val from ⟨v,rfl⟩).abv_ratCast (n : ℚ)
   rw [Rat.cast_natCast, Rat.cast_natCast, Padic.norm_eq_zpow_neg_valuation
     (Nat.cast_ne_zero.mpr (NeZero.ne n)), Padic.valuation_natCast,
-    zpow_neg, zpow_natCast] at he
+    zpow_neg, zpow_natCast, ← Nat.padicValNat_def] at he
   exact he
 
 lemma count (v : Place K) (hζ : IsPrimitiveRoot ζ n) :
@@ -110,7 +110,8 @@ lemma formula [Fintype (places K s)] (hn : atN n ⊆ s) :
   rcases v with v | v
   · exact (hv (inf_mem_places _)).elim
   have : ¬ v.resPrime.val ∣ n := fun h => hv ((fin_mem_places v).mpr (hn h))
-  rw [fin_abv, padicValNat.eq_zero_of_not_dvd this, pow_zero, inv_one, one_pow]
+  rw [fin_abv, Nat.padicValNat_def, multiplicity_eq_zero_of_not_dvd this,
+    pow_zero, inv_one, one_pow]
 
 variable (K s) in
 abbrev Locals := (v : places K s) → v.val.Completionˣ
