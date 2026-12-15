@@ -50,7 +50,7 @@ lemma av_natCast {v : AbsoluteValue K ℝ} (hv : IsNonarchimedean v) (hv' : v p 
   conv_lhs => rw [← Nat.ordProj_mul_ordCompl_eq_self n p]
   rw [Nat.cast_mul, map_mul, av_natCast_of_not_dvd hp.out hv hv'
     (Nat.not_dvd_ordCompl hp.out hn), mul_one, Nat.cast_pow, map_pow,
-    Nat.factorization_def _ hp.out]
+    Nat.factorization_def _ hp.out, Nat.padicValNat_def]
 
 end
 
@@ -63,17 +63,19 @@ def defect (p j : ℕ) : ℝ := (j : ℝ) / ((p : ℝ) - 1) - padicValNat p j.fa
 
 lemma defect_nonneg (j : ℕ) : 0 ≤ defect p j := by
   by_cases hj : j = 0
-  · simp [hj, defect]
+  · simp [hj, defect, Nat.padicValNat_def]
   unfold defect
+  simp only [Nat.padicValNat_def]
   rw [sub_nonneg, le_div_iff₀' (sub_pos.mpr (by exact_mod_cast hp.out.one_lt) :
     0 < (p : ℝ) - 1)]
   rw [← Nat.cast_one (R := ℝ), ← Nat.cast_sub hp.out.one_lt.le]
-  exact_mod_cast (sub_one_mul_padicValNat_factorial_lt_of_ne_zero p hj).le
+  exact_mod_cast (sub_one_mul_multiplicity_factorial_lt_of_ne_zero p hj).le
 
 lemma defect_div (j : ℕ) :
     defect p j = defect p (j / p) + ((j % p : ℕ) : ℝ) / ((p : ℝ) - 1) := by
   unfold defect
-  rw [← padicValNat_mul_div_factorial (p := p) j, padicValNat_factorial_mul,
+  simp only [Nat.padicValNat_def]
+  rw [← multiplicity_mul_div_factorial (p := p) j, multiplicity_factorial_mul,
     Nat.cast_add]
   have h : 1 < (p : ℝ) := by exact_mod_cast hp.out.one_lt
   have hj : (j : ℝ) = p * ((j / p : ℕ) : ℝ) + ((j % p : ℕ) : ℝ) := by
@@ -86,7 +88,7 @@ lemma defect_le (ε : ℝ) (hε : 0 < ε) (j : ℕ) :
     defect p j ≤ ε * j + 2 / ε := by
   have hp2 : (2 : ℝ) ≤ p := by exact_mod_cast hp.out.two_le
   induction j using Nat.strong_induction_on with
-  | h j ih =>
+  | ind j ih =>
     rcases le_or_gt (j : ℝ) (2 / ε) with hj | hj
     · refine le_trans ?_ (le_add_of_nonneg_left (mul_nonneg hε.le (Nat.cast_nonneg _)))
       exact ((sub_le_self _ (Nat.cast_nonneg _)).trans
