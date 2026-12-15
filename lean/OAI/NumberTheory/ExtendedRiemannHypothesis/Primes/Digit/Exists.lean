@@ -35,11 +35,13 @@ private lemma exists_red (v : HeightOneSpectrum (𝓞 K))
     intro n
     rw [← map_natCast (Ideal.Quotient.mk I), Ideal.Quotient.eq_zero_iff_mem,
       ← map_natCast (algebraMap ℤ (𝓞 K)), ← v.intValuation_le_pow_iff_mem,
-      ← intValuation_liesOver w v, Ideal.ramificationIdx'_eq_ramificationIdx _ _ w.ne_bot,
+      ← intValuation_liesOver w v,
       he, pow_one, w.intValuation_le_pow_iff_mem, hw, Ideal.span_singleton_pow,
       Ideal.mem_span_singleton]
     norm_cast
-  have hc : Nat.card (𝓞 K ⧸ I) = q ^ j := map_pow Ideal.absNorm _ j
+  have hc : Nat.card (𝓞 K ⧸ I) = q ^ j := by
+    rw [← Ideal.absNorm_eq_natCard]
+    exact map_pow Ideal.absNorm _ j
   have : Finite (𝓞 K ⧸ I) := (Nat.card_pos_iff.mp (hc.symm ▸ pow_pos hp.pos j)).2
   let := Fintype.ofFinite (𝓞 K ⧸ I)
   rw [Nat.card_eq_fintype_card] at hc
