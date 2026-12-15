@@ -80,7 +80,7 @@ lemma indep_eventuallyMeasurable_left {Ω : Type*} [mΩ : MeasurableSpace Ω]
     Indep (eventuallyMeasurableSpace m (ae μ)) n μ := by
   rw [Indep_iff] at h ⊢
   rintro A B ⟨A', hA', hAA'⟩ hB
-  rw [measure_congr (hAA'.inter (Filter.EventuallyEq.refl (ae μ) B)), measure_congr hAA']
+  rw [measure_congr (hAA'.inter (Filter.EventuallyEqSet.refl (ae μ) B)), measure_congr hAA']
   exact h A' B hA' hB
 
 lemma nullSigma_le_eventuallyMeasurable (P : Measure BrownianPath)
