@@ -210,7 +210,7 @@ lemma target_band (h : P ∈ target p) : P 0 / p.k ∈ band p := by
   exact h.1
 
 lemma gain_nonneg : 0 ≤ gain p P :=
-  Set.indicator_nonneg (fun _ h =>
+  Set.indicator_nonneg (fun _ (h : _ ∈ target p) =>
     mul_nonneg (mul_nonneg (mul_nonneg p.c_pos.le p.sigma_pos.le) (beta_nonneg p))
       h.2.1.le) _
 
