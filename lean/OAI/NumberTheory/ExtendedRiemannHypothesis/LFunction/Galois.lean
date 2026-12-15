@@ -69,6 +69,7 @@ private theorem congruence (w : FinPlace L) (g : Gal(l/k)) (n : ℕ) :
 theorem frob [IsGalois k l] [IsGalois K L] (w : FinPlace L) (g : Gal(l/k)) :
     IsArithFrobAt (𝓞 k) g (finPlaceEquiv e.top w).asIdeal ↔
     IsArithFrobAt (𝓞 K) (e.gal g) w.asIdeal := by
+  simp only [IsArithFrobAt, AlgHom.IsArithFrobAt, ← Ideal.absNorm_eq_natCard]
   change (∀ x : 𝓞 l,
       g • x - x ^ ((finPlaceEquiv e.top w).comap
         (algebraMap k l)).asIdeal.absNorm ∈ (finPlaceEquiv e.top w).asIdeal) ↔ _
