@@ -79,7 +79,7 @@ private theorem dwork {K A : Type*} [Field K] [CharZero K] [CommRing A]
     (n : ℕ) :
     ∃ a, φ a = coeff n f := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     rcases n.eq_zero_or_pos with rfl | hn
     · exact ⟨1, by simp [h0]⟩
     -- Lift the preceding coefficients.
