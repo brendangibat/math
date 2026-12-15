@@ -2,6 +2,7 @@ module
 
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Rational
 import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+import Mathlib.MeasureTheory.Function.Floor
 
 /-!
 # Real nonvanishing for the Riemann zeta function
@@ -39,7 +40,10 @@ private theorem regularity (hs : 0 < s.re) :
       linarith [Nat.lt_floor_add_one t]
     · simp [f, ht]
   have hloc : LocallyIntegrableOn f (Ioi 0) volume := by
-    have hm : Measurable f := Measurable.indicator (by fun_prop) measurableSet_Ioi
+    have hm : Measurable f := Measurable.indicator
+      (Complex.continuous_ofReal.measurable.sub
+        ((measurable_of_countable (fun n : ℕ ↦ (n : ℂ))).comp Nat.measurable_floor))
+      measurableSet_Ioi
     exact ((locallyIntegrable_const (1 : ℝ)).mono hm.aestronglyMeasurable
       (Eventually.of_forall fun t ↦ by simpa using bound t)).locallyIntegrableOn _
   have htop : f =O[atTop] fun t ↦ t ^ (-(0 : ℝ)) :=
@@ -56,7 +60,7 @@ private theorem regularity (hs : 0 < s.re) :
     by_cases ht : t ∈ Ioi (1 : ℝ) <;> simp [f, integrand, ht]
   constructor
   · have := mellinConvergent_of_isBigO_rpow hloc htop (by simpa) hbot hb
-    rw [MellinConvergent, hi, integrableOn_indicator_iff measurableSet_Ioi] at this
+    rw [MellinConvergent, hi, integrableOn_indicator_iff measurableSet_Ioi.nullMeasurableSet] at this
     simpa using this
   · have heq : remainder = fun z ↦ mellin f (-z) := by
       funext z
