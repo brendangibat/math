@@ -61,8 +61,8 @@ def residueEquiv : 𝓞 K ⧸ v.asIdeal ≃+* res v.place.Completion :=
   rw [residueEquiv, RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk,
     RingHom.quotientKerEquivOfSurjective_apply_mk]
 
-lemma card_res : Nat.card (res v.place.Completion) = v.asIdeal.absNorm :=
-  Nat.card_congr v.residueEquiv.toEquiv.symm
+lemma card_res : Nat.card (res v.place.Completion) = v.asIdeal.absNorm := by
+  simpa only [Ideal.absNorm_eq_natCard] using Nat.card_congr v.residueEquiv.toEquiv.symm
 
 end FinPlace
 
