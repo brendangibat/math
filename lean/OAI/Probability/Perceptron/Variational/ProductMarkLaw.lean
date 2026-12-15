@@ -78,7 +78,10 @@ theorem finiteCascadeLogRecursion_add_product {X Y S T : Type}
         (fun p : (X×Y)×(S×T) => (step₁ (p.1.1,p.2.1),step₂ (p.1.2,p.2.2))) n (fun i => z i.succ)
           (fun q => H q.1+G q.2) (step₁ (x,p.1),step₂ (y,p.2))) ∂(ν : Measure S).prod (ρ : Measure T))/(z 0) = _
     simp_rw [ih (fun i => z i.succ) (fun i => hz i.succ) hHtail hGtail]
-    exact fractional_log_moment_prod_add (ν : Measure S) (ρ : Measure T) (z 0) (hHroot x) (hGroot y)
+    exact fractional_log_moment_prod_add (ν : Measure S) (ρ : Measure T) (z 0)
+      (f := fun s => finiteCascadeLogRecursion ν step₁ n (fun i => z i.succ) H (step₁ (x, s)))
+      (g := fun t => finiteCascadeLogRecursion ρ step₂ n (fun i => z i.succ) G (step₂ (y, t)))
+      (hHroot x) (hGroot y)
 
 lemma real_quadratic_complete_square {b : ℝ} (hb : b ≠ 0) (c d y : ℝ) :
     Real.exp (-b*y^2+c*y+d) =
