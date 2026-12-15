@@ -129,7 +129,7 @@ abbrev pi [Fintype I] (R : I → Raw S) : Raw S :=
     (pi R).obj = ∏ i, (R i).obj := by
   classical
   induction hn : Fintype.card I using Nat.strong_induction_on generalizing I with
-  | h n ih =>
+  | ind n ih =>
     rcases isEmpty_or_nonempty I with he | ⟨⟨i⟩⟩
     · rw [Fintype.prod_empty, ← one_obj, obj_eq]
       exact ⟨Equiv.ofUnique _ _, fun _ _ _ _ => trivial,
