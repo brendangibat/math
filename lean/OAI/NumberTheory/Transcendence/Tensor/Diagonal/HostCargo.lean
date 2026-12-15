@@ -1,4 +1,5 @@
 module
+public import Mathlib.Data.Finset.Max
 
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic
