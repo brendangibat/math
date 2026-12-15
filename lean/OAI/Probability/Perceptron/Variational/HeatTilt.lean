@@ -113,7 +113,7 @@ lemma heatTilt_zero (s : ℝ≥0) (f h : ℝ →ᵇ ℝ) (x : ℝ) :
 lemma gaussianAverage_affine (s : ℝ≥0) (f h : ℝ →ᵇ ℝ) (t x : ℝ) :
     gaussianAverage s (f+t • h : ℝ →ᵇ ℝ) x = gaussianAverage s f x + t * gaussianAverage s h x := by
   simp only [gaussianAverage,BoundedContinuousFunction.coe_add,
-    BoundedContinuousFunction.coe_smul,Pi.add_apply,smul_eq_mul]
+    BoundedContinuousFunction.coe_smul,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
   rw [integral_add (gaussianAverage_integrable s f x)
     ((gaussianAverage_integrable s h x).const_mul t), integral_const_mul]
 
@@ -136,7 +136,7 @@ lemma gaussian_exp_affine_deriv (s : ℝ≥0) (d : ℝ) (f h : ℝ →ᵇ ℝ) (
     filter_upwards [] with z
     simp only [expBCF,BoundedContinuousFunction.mkOfBound_coe,
       ContinuousMap.coe_mk,BoundedContinuousFunction.coe_add,
-      BoundedContinuousFunction.coe_smul,Pi.add_apply,smul_eq_mul]
+      BoundedContinuousFunction.coe_smul,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
     rw [← Real.exp_add]
     congr 1
     ring
@@ -147,7 +147,7 @@ lemma gaussian_exp_affine_deriv (s : ℝ≥0) (d : ℝ) (f h : ℝ →ᵇ ℝ) (
     simp only [Pi.mul_apply,
       expBCF,BoundedContinuousFunction.mkOfBound_coe,ContinuousMap.coe_mk,
       BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_smul,
-      Pi.add_apply,smul_eq_mul]
+      Pi.add_apply,Pi.smul_apply,smul_eq_mul]
     rw [show d*(f (x+z)+t*h (x+z))=t*(d*h (x+z))+d*f (x+z) by ring,Real.exp_add]
     ring
 
@@ -229,7 +229,7 @@ lemma heatTilt_sq (s d : ℝ≥0) (f h : ℝ →ᵇ ℝ) (x : ℝ) :
     ext y
     simp only [BoundedContinuousFunction.coe_pow,BoundedContinuousFunction.coe_sub,
       BoundedContinuousFunction.coe_add,BoundedContinuousFunction.coe_smul,
-      BoundedContinuousFunction.const_apply,Pi.pow_apply,Pi.sub_apply,Pi.add_apply,smul_eq_mul]
+      BoundedContinuousFunction.const_apply,Pi.pow_apply,Pi.sub_apply,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
     ring
   rw [he,heatTilt_add,heatTilt_add,heatTilt_smul,heatTilt_const] at hp
   dsimp only [c] at hp
