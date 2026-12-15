@@ -88,7 +88,8 @@ lemma poissonRandomMeasureLaw_mecke_restrict {S : Type*} [MeasurableSpace S] [No
     _ = ∫⁻ ξ, ∫⁻ x, ∫⁻ η, H (Measure.dirac x+η+ξ,x) ∂P ∂ν ∂Q := by
       apply lintegral_congr
       intro ξ
-      exact poissonRandomMeasureLaw_mecke_finite ν (hH.comp
+      exact poissonRandomMeasureLaw_mecke_finite ν
+        (H := fun p : Measure S × S => H (p.1+ξ,p.2)) (hH.comp
         (by fun_prop : Measurable (fun p : Measure S × S => (p.1+ξ,p.2))))
     _ = ∫⁻ x, ∫⁻ ξ, ∫⁻ η, H (Measure.dirac x+η+ξ,x) ∂P ∂Q ∂ν := by
       apply lintegral_lintegral_swap
