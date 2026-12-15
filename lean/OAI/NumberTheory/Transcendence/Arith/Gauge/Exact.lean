@@ -344,7 +344,7 @@ private theorem bound_aux [Laws P] (d : Detect g E) (hg : Good g) (hE : Light E)
     (N : ℕ) (hN : finrank K V ≤ N) :
     -(finrank K V * (mean E + log N)) ≤ cost g := by
   induction n : finrank K V using Nat.strong_induction_on generalizing V with
-  | h n' ih =>
+  | ind n' ih =>
     cases subsingleton_or_nontrivial V
     · simp [cost_subsingleton, ← n, Module.finrank_zero_of_subsingleton]
     obtain ⟨S,hS,hd⟩ := d.exists_line
