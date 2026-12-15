@@ -4,6 +4,7 @@ public import OAI.NumberTheory.Transcendence.Arith.Places
 public import OAI.NumberTheory.Transcendence.Arith.SUnit
 import OAI.NumberTheory.Transcendence.Arith.Place.Product
 import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+import Mathlib.LinearAlgebra.TensorProduct.Prod
 import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 
