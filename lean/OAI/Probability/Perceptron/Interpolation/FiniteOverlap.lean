@@ -308,7 +308,7 @@ lemma measureReal_atom_inter_of_ae_const {Ω X Y : Type*} [MeasurableSpace Ω] [
     convert (show μ.real ∅ = 0 from measureReal_empty) using 1
     apply measureReal_congr
     filter_upwards [ha] with ω hω
-    change (a ω = x ∧ v ω = y) = False
+    change (a ω = x ∧ v ω = y) ↔ False
     simp [hω, hx]
 
 lemma finiteGG_of_ge_two {L : Type*} [Fintype L] [MeasurableSpace L]
