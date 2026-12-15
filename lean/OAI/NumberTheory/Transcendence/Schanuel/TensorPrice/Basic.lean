@@ -270,7 +270,7 @@ lemma continuous_eval (x) : Continuous (fun p : Price K S => p x) :=
 
 lemma continuous_of {A : Type*} [TopologicalSpace A] {f : A → Price K S}
     (h : ∀ x, Continuous (fun a => f a x)) : Continuous f :=
-  IsInducing.subtypeVal.continuous_iff.mpr (continuous_pi h)
+  (IsEmbedding.subtypeVal.continuous_iff (f := f)).mpr (continuous_pi h)
 
 lemma continuous_pull (f : S → S') : Continuous (fun p : Price K S' => p.pull f) :=
   continuous_of (fun _ => continuous_eval _)
