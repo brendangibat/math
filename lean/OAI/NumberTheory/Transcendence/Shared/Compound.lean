@@ -233,7 +233,7 @@ end Jacobi
 theorem det_mul_expand_cols [Fintype n] [DecidableEq m] [Fintype m]
     (A : Matrix m n R) (B : Matrix n m R) :
     (A * B).det = ∑ x : m → n, (A.submatrix id x).det * ∏ i, B (x i) i := by
-  simp only [det_apply', mul_apply, Fintype.prod_sum, Finset.prod_mul_distrib, Finset.mul_sum,
+  simp only [det_apply', Matrix.mul_apply, Fintype.prod_sum, Finset.prod_mul_distrib, Finset.mul_sum,
     Finset.sum_mul, submatrix_apply, id_eq, mul_assoc]
   rw [Finset.sum_comm]
 
