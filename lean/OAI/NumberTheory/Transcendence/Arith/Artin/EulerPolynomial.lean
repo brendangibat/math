@@ -176,7 +176,7 @@ lemma good_reverse_charpoly (h : IsOfFinOrder T) : Good T.charpoly.reverse := by
     induction n with
     | zero => simp
     | succ n ih =>
-      rw [pow_succ',mul_apply,ih,map_smul,mem_eigenspace_iff.mp x.prop,pow_succ,smul_smul]
+      rw [pow_succ',mul_apply_eq_comp,ih,map_smul,mem_eigenspace_iff.mp x.prop,pow_succ,smul_smul]
   refine isOfFinOrder_iff_pow_eq_one.mpr ⟨orderOf T,h.orderOf_pos,?_⟩
   rw [← inv_eq_one, ← inv_pow]
   exact smul_left_injective k (Subtype.coe_ne_coe.mpr hx) (by
