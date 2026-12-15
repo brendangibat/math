@@ -2,6 +2,7 @@ module
 
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Split
 public import Mathlib.RingTheory.PowerSeries.Exp
+public import Mathlib.Algebra.Algebra.Rat
 import Mathlib.Algebra.MvPolynomial.Coeff
 
 /-!
