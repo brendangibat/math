@@ -131,7 +131,7 @@ lemma normPress_le_base_budget [Finite α] {b : γ → Plane → ℝ} (z : γ �
       ((M i).profile ≤ g ∨ ∃ j, x i = z j ∧ ∀ p, (M i).profile p ≤ g p + b j p)) :
     T.normPress P t M x w ≤ T.press P t w + (↑(∑ j, ∫ p, b j p ∂bose t) : EReal) := by
   induction h : Nat.card α using Nat.strong_induction_on generalizing X α b with
-  | h n ih =>
+  | ind n ih =>
     cases isEmpty_or_nonempty α with
     | inl _ =>
       rw [normPress_empty _ _ ht]
