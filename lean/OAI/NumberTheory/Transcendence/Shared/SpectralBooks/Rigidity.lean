@@ -241,7 +241,7 @@ theorem crossingBound_closure_convexHull (S : Set E) (t u C : ℝ)
   have hp : (f, g) ∈ closure (convexHull ℝ (S ×ˢ S)) := by
     rw [convexHull_prod, closure_prod_eq]
     exact ⟨hf, hg⟩
-  exact closure_minimal (convexHull_min (fun p hp ↦ h p.1 hp.1 p.2 hp.2) hc) hclosed hp
+  exact closure_minimal (convexHull_min (s := S ×ˢ S) (fun p hp ↦ h p.1 hp.1 p.2 hp.2) hc) hclosed hp
 
 variable [FiniteDimensional ℝ E] [Nontrivial E]
 
