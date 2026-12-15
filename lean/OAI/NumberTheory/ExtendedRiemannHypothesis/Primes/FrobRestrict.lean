@@ -40,13 +40,21 @@ public lemma exists_isFrob (hv : v.e = 1) :
     ∃ g, IsFrob v g := by
   have := Ideal.finiteQuotientOfFreeOfNeBot v.asIdeal v.ne_bot
   obtain ⟨g, hg⟩ := IsArithFrobAt.exists_of_isInvariant ℤ Gal(K/ℚ) v.asIdeal
-  exact ⟨g, hv, hg⟩
+  refine ⟨g, hv, fun x => ?_⟩
+  simpa only [← Ideal.absNorm_eq_natCard, FinPlace.resPrime,
+    MulSemiringAction.toAlgHom_apply] using hg x
 
 public lemma IsFrob.unique (hg : IsFrob v g) (hh : IsFrob v h) :
     g = h := by
   have : Algebra.IsUnramifiedAt ℤ v.asIdeal := Ideal.ramificationIdx_eq_one_iff.mp hg.1
-  have hg' : IsArithFrobAt ℤ g v.asIdeal := hg.2
-  have hh' : IsArithFrobAt ℤ h v.asIdeal := hh.2
+  have hg' : IsArithFrobAt ℤ g v.asIdeal := by
+    intro x
+    simpa only [← Ideal.absNorm_eq_natCard, FinPlace.resPrime,
+      MulSemiringAction.toAlgHom_apply] using hg.2 x
+  have hh' : IsArithFrobAt ℤ h v.asIdeal := by
+    intro x
+    simpa only [← Ideal.absNorm_eq_natCard, FinPlace.resPrime,
+      MulSemiringAction.toAlgHom_apply] using hh.2 x
   have he := hg'.eq_of_isUnramifiedAt hh' (v.asIdeal.primeCompl_le_nonZeroDivisors)
   have : FaithfulSMul Gal(K/ℚ) (𝓞 K) := IsGaloisGroup.faithful ℤ
   exact FaithfulSMul.eq_of_smul_eq_smul fun x : 𝓞 K => DFunLike.congr_fun he x
@@ -56,6 +64,7 @@ public lemma IsFrob.eq_relative [Algebra k K] [IsGalois k K] (hg : IsFrob v g)
     (x : Gal(K/k)) (hx : IsArithFrobAt (𝓞 k) x v.asIdeal) :
     g = x.restrictScalars ℚ := by
   have hc : Nat.card (𝓞 k ⧸ v.asIdeal.under (𝓞 k)) = v.resPrime.val := by
+    rw [← Ideal.absNorm_eq_natCard]
     change Ideal.absNorm (v.comap (algebraMap k K)).asIdeal = _
     rw [FinPlace.absNorm_eq, hf, FinPlace.resPrime_comap, pow_one]
   refine hg.unique ⟨hg.1, fun y => ?_⟩
