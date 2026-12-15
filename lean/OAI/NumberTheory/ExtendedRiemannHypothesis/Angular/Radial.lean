@@ -60,11 +60,11 @@ lemma radial_tail {ρ : Plane → ℝ} (hc : Continuous ρ)
     have : ¬ a < ρ (r • x) := by
       rw [hom r hr]
       exact not_lt_of_ge ((mul_nonpos_of_nonneg_of_nonpos hr.le h).trans ha.le)
-    exact eq_false this
+    exact iff_false_intro this
   · rw [max_eq_left h.le, ← inv_div, ← rayMeasure_Ioi (div_pos ha h)]
     refine measure_congr ?_
     filter_upwards [ae_pos_ray] with r hr
-    change (a < ρ (r • x)) = (a / ρ x < r)
+    change (a < ρ (r • x)) ↔ (a / ρ x < r)
     rw [hom r hr, div_lt_iff₀ h]
 
 open scoped Topology in
