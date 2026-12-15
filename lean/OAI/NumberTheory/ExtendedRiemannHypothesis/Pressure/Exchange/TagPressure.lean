@@ -189,7 +189,7 @@ private lemma raw (hw : D.Good T w)
     D.Rel (familyPress T w (fun i => (F i).mask) z)
       (familyPress T w (fun i => D.lower (F i) (n i)) z) := by
   induction hc : Nat.card ι using Nat.strong_induction_on generalizing ι X with
-  | h c ih =>
+  | ind c ih =>
     cases isEmpty_or_nonempty ι with
     | inl _ =>
       exact Rel.mono hw.balanced
