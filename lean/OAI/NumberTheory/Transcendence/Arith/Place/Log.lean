@@ -365,7 +365,7 @@ lemma nsmul_index_padicInt {n : ℕ} (hn : n ≠ 0) :
   have he : (nsmulAddMonoidHom n).range = f.ker := by
     have hd : (n : ℤ_[p]).valuation = m := by
       rw [← Int.ofNat_inj, ← PadicInt.valuation_coe, PadicInt.coe_natCast,
-        Padic.valuation_natCast]
+        Padic.valuation_natCast, ← Nat.padicValNat_def]
     ext x
     change _ ↔ x ∈ RingHom.ker (PadicInt.toZModPow m)
     rw [PadicInt.ker_toZModPow, Ideal.mem_span_singleton]
